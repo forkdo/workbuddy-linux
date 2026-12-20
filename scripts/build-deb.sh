@@ -53,7 +53,7 @@ fi
 # the archive instead of stopping before later JavaScript dependencies.
 asar_log="$work_dir/asar-extract.log"
 extracted=false
-for _attempt in $(seq 1 50); do
+for _attempt in $(seq 1 500); do
   if npx --yes asar@3.2.0 extract "$resources/app.asar" "$package_root/opt/workbuddy/app.asar.unpacked" >"$asar_log" 2>&1; then
     extracted=true
     break
@@ -73,7 +73,7 @@ for _attempt in $(seq 1 50); do
   esac
 done
 if [[ "$extracted" != true ]]; then
-  echo "ASAR extraction did not complete after 50 attempts" >&2
+  echo "ASAR extraction did not complete after 500 attempts" >&2
   exit 1
 fi
 
